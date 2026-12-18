@@ -1,0 +1,587 @@
+{
+  "report_id": "67ef13beb7ad152214d7018cd7d30f98e22e6adae00076bc8db9ee76a7c589ec",
+  "generated_at": "2026-12-18T21:47:09.147126Z",
+  "catalog": "claude-conjectures",
+  "environments": [
+    {
+      "python_version": "3.13.18",
+      "numpy_version": "2.5.3",
+      "blas_name": "scipy-openblas",
+      "blas_version": "0.3.34.106.0",
+      "coretype_requested": "Haswell",
+      "threads": "OPENBLAS_NUM_THREADS=1,OMP_NUM_THREADS=1,MKL_NUM_THREADS=unset",
+      "machine": "x86_64",
+      "system": "Linux"
+    },
+    {
+      "python_version": "3.13.18",
+      "numpy_version": "2.3.4",
+      "blas_name": "scipy-openblas",
+      "blas_version": "0.3.30",
+      "coretype_requested": "Prescott",
+      "threads": "OPENBLAS_NUM_THREADS=4,OMP_NUM_THREADS=4,MKL_NUM_THREADS=unset",
+      "machine": "x86_64",
+      "system": "Linux"
+    },
+    {
+      "python_version": "3.13.18",
+      "numpy_version": "2.1.3",
+      "blas_name": "scipy-openblas",
+      "blas_version": "0.3.27",
+      "coretype_requested": "Nehalem",
+      "threads": "OPENBLAS_NUM_THREADS=2,OMP_NUM_THREADS=2,MKL_NUM_THREADS=unset",
+      "machine": "x86_64",
+      "system": "Linux"
+    }
+  ],
+  "conjectures": [
+    {
+      "conjecture": {
+        "conjecture_id": "CJ-TUBULIN-CCT",
+        "catalog": "claude-conjectures",
+        "statement": "Eukaryote-like tubulins of a marine bacterium may fold without the chaperonin CCT",
+        "source_url": "https://www.anthropic.com/conjectures",
+        "field": "molecular_biology",
+        "evidence_kinds": [
+          "sequence identity",
+          "structure prediction"
+        ],
+        "resolution_path": "wet_lab",
+        "retrieved_statement_verbatim": true
+      },
+      "units": [
+        {
+          "unit": {
+            "work_unit_id": "WU-TUBULIN-IDENTITY",
+            "conjecture_id": "CJ-TUBULIN-CCT",
+            "kernel": "percent_identity",
+            "risk_class": "integer_dp",
+            "reproduces": "The pairwise identity figure that places the bacterial tubulin inside the eukaryotic family.",
+            "inputs": [
+              {
+                "name": "sequence_a",
+                "sha256": "14ce0dcbb89d8f93ee0a5dea789c882f4239c4d7669a7a4cdcd34329dcc3503c",
+                "byte_length": 1888,
+                "origin": "synthetic_fixture",
+                "retrieval": "deterministic coordinator fixture, PCG64 seed 20261218, shape-matched to the cited evidence class"
+              },
+              {
+                "name": "sequence_b",
+                "sha256": "ac6b61b2ac2446e1cdc56c45f21cc8ef8e4bf048048cc9a71a52b54085c1382c",
+                "byte_length": 1888,
+                "origin": "synthetic_fixture",
+                "retrieval": "deterministic coordinator fixture, PCG64 seed 20261218, shape-matched to the cited evidence class"
+              }
+            ],
+            "params": {
+              "match": 1,
+              "mismatch": -1,
+              "gap": -2
+            },
+            "tolerance": {
+              "absolute": 0.0,
+              "relative": 0.0,
+              "minimum_replicas": 3,
+              "justification": "Integer or selection arithmetic has no implementation freedom; any deviation is a defect, not rounding."
+            }
+          },
+          "verdict": {
+            "work_unit_id": "WU-TUBULIN-IDENTITY",
+            "manifest_id": "75f11fbeca57acd68c00e8c75f89856f582d89d1417e6d33af3eef93bcad84c1",
+            "verdict": "REPLAY_EXACT",
+            "distinct_environments": 3,
+            "receipt_count": 3,
+            "failed_replicas": 0,
+            "compared_keys": [
+              "aligned_columns",
+              "alignment_score",
+              "gap_columns",
+              "identity_count",
+              "identity_percent"
+            ],
+            "excluded_keys": [],
+            "max_absolute_deviation": 0.0,
+            "max_relative_deviation": 0.0,
+            "disagreeing_keys": [],
+            "limitations": [
+              "Replay agreement establishes computational reproducibility, not scientific truth.",
+              "Agreement among colluding replicas is indistinguishable from agreement among independent ones."
+            ]
+          },
+          "admission": {
+            "work_unit_id": "WU-TUBULIN-IDENTITY",
+            "offered": true,
+            "admitted": false,
+            "evidence_id": null,
+            "refusal": "evidence requires a source-bound or replay-validated measurement",
+            "reason": "synthetic_fixture_origin"
+          },
+          "consensus": {
+            "aligned_columns": 220.0,
+            "alignment_score": 180.0,
+            "gap_columns": 0.0,
+            "identity_count": 200.0,
+            "identity_percent": 90.9090909090909
+          }
+        }
+      ]
+    },
+    {
+      "conjecture": {
+        "conjecture_id": "CJ-SHARK-GPR139",
+        "catalog": "claude-conjectures",
+        "statement": "Most olfactory receptors in sharks may belong to a largely overlooked GPR139-like family",
+        "source_url": "https://www.anthropic.com/conjectures",
+        "field": "molecular_biology",
+        "evidence_kinds": [
+          "family classification",
+          "expression abundance"
+        ],
+        "resolution_path": "wet_lab",
+        "retrieved_statement_verbatim": true
+      },
+      "units": [
+        {
+          "unit": {
+            "work_unit_id": "WU-SHARK-FAMILY-SCAN",
+            "conjecture_id": "CJ-SHARK-GPR139",
+            "kernel": "profile_logodds",
+            "risk_class": "blas_reduction",
+            "reproduces": "The family assignment count behind 'most olfactory receptors' belonging to one family.",
+            "inputs": [
+              {
+                "name": "profile",
+                "sha256": "4e0d21f221eb3e7348d357c6722140f6a73aab748890d3400ec7d61f5215e5bc",
+                "byte_length": 19328,
+                "origin": "synthetic_fixture",
+                "retrieval": "deterministic coordinator fixture, PCG64 seed 20261218, shape-matched to the cited evidence class"
+              },
+              {
+                "name": "queries",
+                "sha256": "114fcf91abc29dbc9fc433be4202a6ce5fb33f1ac6c1c7f2ea72ba85a5c44244",
+                "byte_length": 384128,
+                "origin": "synthetic_fixture",
+                "retrieval": "deterministic coordinator fixture, PCG64 seed 20261218, shape-matched to the cited evidence class"
+              }
+            ],
+            "params": {
+              "threshold": 60.0
+            },
+            "tolerance": {
+              "absolute": 0.0,
+              "relative": 1e-12,
+              "minimum_replicas": 3,
+              "justification": "A general matrix product reorders roughly 2.4e3 additions; relative drift near machine epsilon is expected."
+            }
+          },
+          "verdict": {
+            "work_unit_id": "WU-SHARK-FAMILY-SCAN",
+            "manifest_id": "c79137f2e8b03fd37760212c4473cd6c70bbf6117a70588e773e045189d40b3a",
+            "verdict": "REPLAY_TOLERANT",
+            "distinct_environments": 3,
+            "receipt_count": 3,
+            "failed_replicas": 0,
+            "compared_keys": [
+              "assigned_count",
+              "assigned_fraction",
+              "query_count",
+              "score_max",
+              "score_mean",
+              "score_min",
+              "score_sum"
+            ],
+            "excluded_keys": [],
+            "max_absolute_deviation": 7.275957614183426e-12,
+            "max_relative_deviation": 6.327074049403383e-16,
+            "disagreeing_keys": [],
+            "limitations": [
+              "Replay agreement establishes computational reproducibility, not scientific truth.",
+              "Agreement among colluding replicas is indistinguishable from agreement among independent ones."
+            ]
+          },
+          "admission": {
+            "work_unit_id": "WU-SHARK-FAMILY-SCAN",
+            "offered": true,
+            "admitted": false,
+            "evidence_id": null,
+            "refusal": "evidence requires a source-bound or replay-validated measurement",
+            "reason": "synthetic_fixture_origin"
+          },
+          "consensus": {
+            "assigned_count": 196.0,
+            "assigned_fraction": 0.49,
+            "query_count": 400.0,
+            "score_max": 268.8748985632178,
+            "score_mean": 118.13559745890548,
+            "score_min": -14.037743398686425,
+            "score_sum": 47254.238983562194
+          }
+        },
+        {
+          "unit": {
+            "work_unit_id": "WU-SHARK-ABUNDANCE",
+            "conjecture_id": "CJ-SHARK-GPR139",
+            "kernel": "expression_rank",
+            "risk_class": "order_statistics",
+            "reproduces": "The abundant-nose-RNA ranking cited as expression support for the family.",
+            "inputs": [
+              {
+                "name": "expression",
+                "sha256": "bf4ac7f13848459605ba386f4119723a5fbc3f431fd7aa4f3b79fe36365f51a4",
+                "byte_length": 115328,
+                "origin": "synthetic_fixture",
+                "retrieval": "deterministic coordinator fixture, PCG64 seed 20261218, shape-matched to the cited evidence class"
+              },
+              {
+                "name": "group",
+                "sha256": "eba48e3856007031c5aa087bfd9b487a73dd2065dbe2d606e0558e484e92a3e5",
+                "byte_length": 320,
+                "origin": "synthetic_fixture",
+                "retrieval": "deterministic coordinator fixture, PCG64 seed 20261218, shape-matched to the cited evidence class"
+              }
+            ],
+            "params": {
+              "top": 50
+            },
+            "tolerance": {
+              "absolute": 0.0,
+              "relative": 0.0,
+              "minimum_replicas": 3,
+              "justification": "Integer or selection arithmetic has no implementation freedom; any deviation is a defect, not rounding."
+            }
+          },
+          "verdict": {
+            "work_unit_id": "WU-SHARK-ABUNDANCE",
+            "manifest_id": "485269f8f128ac1f0ea7e441386d16b290b5a6d328e34309d9c76747910907a2",
+            "verdict": "REPLAY_EXACT",
+            "distinct_environments": 3,
+            "receipt_count": 3,
+            "failed_replicas": 0,
+            "compared_keys": [
+              "feature_count",
+              "focal_mean",
+              "mean_log2_ratio",
+              "median_total",
+              "other_mean",
+              "top_index_sum",
+              "top_total_sum"
+            ],
+            "excluded_keys": [],
+            "max_absolute_deviation": 0.0,
+            "max_relative_deviation": 0.0,
+            "disagreeing_keys": [],
+            "limitations": [
+              "Replay agreement establishes computational reproducibility, not scientific truth.",
+              "Agreement among colluding replicas is indistinguishable from agreement among independent ones."
+            ]
+          },
+          "admission": {
+            "work_unit_id": "WU-SHARK-ABUNDANCE",
+            "offered": true,
+            "admitted": false,
+            "evidence_id": null,
+            "refusal": "evidence requires a source-bound or replay-validated measurement",
+            "reason": "synthetic_fixture_origin"
+          },
+          "consensus": {
+            "feature_count": 600.0,
+            "focal_mean": 8.228333895883981,
+            "mean_log2_ratio": 0.29023372164873534,
+            "median_total": 78.05014918514891,
+            "other_mean": 6.546650607639552,
+            "top_index_sum": 14626.0,
+            "top_total_sum": 49293.58352686953
+          }
+        }
+      ]
+    },
+    {
+      "conjecture": {
+        "conjecture_id": "CJ-LINKAGE-RETRO",
+        "catalog": "claude-conjectures",
+        "statement": "Widespread retrotransposition may have scattered conserved genes from ancestral linkage groups in several invertebrate lineages",
+        "source_url": "https://www.anthropic.com/conjectures",
+        "field": "molecular_biology",
+        "evidence_kinds": [
+          "intron position",
+          "cross-lineage comparison"
+        ],
+        "resolution_path": "wet_lab",
+        "retrieved_statement_verbatim": true
+      },
+      "units": [
+        {
+          "unit": {
+            "work_unit_id": "WU-LINKAGE-ENRICHMENT",
+            "conjecture_id": "CJ-LINKAGE-RETRO",
+            "kernel": "enrichment_permutation",
+            "risk_class": "seeded_randomness",
+            "reproduces": "The lineage-restricted loss of ancestral linkage retention, tested by permutation.",
+            "inputs": [
+              {
+                "name": "lineage",
+                "sha256": "efd3614f7a3700a0d10d0b74f21a16ae37abf4eb05a21f3d24deab5f067997f2",
+                "byte_length": 4928,
+                "origin": "synthetic_fixture",
+                "retrieval": "deterministic coordinator fixture, PCG64 seed 20261218, shape-matched to the cited evidence class"
+              },
+              {
+                "name": "retained",
+                "sha256": "ef5365b60277d9707f981f12a8c9b066da724e234632a76eaa6b661153a22dcf",
+                "byte_length": 4928,
+                "origin": "synthetic_fixture",
+                "retrieval": "deterministic coordinator fixture, PCG64 seed 20261218, shape-matched to the cited evidence class"
+              }
+            ],
+            "params": {
+              "iterations": 2000,
+              "seed": 7
+            },
+            "tolerance": {
+              "absolute": 0.0,
+              "relative": 0.0,
+              "minimum_replicas": 3,
+              "justification": "A specified PCG64 stream and an integer exceedance count must reproduce bit-for-bit."
+            }
+          },
+          "verdict": {
+            "work_unit_id": "WU-LINKAGE-ENRICHMENT",
+            "manifest_id": "69c4cee608d02d4f1947e9bd7ff345acd911c51b58990c3a34c217de3001ba33",
+            "verdict": "REPLAY_EXACT",
+            "distinct_environments": 3,
+            "receipt_count": 3,
+            "failed_replicas": 0,
+            "compared_keys": [
+              "empirical_p",
+              "exceedances",
+              "iterations",
+              "observed_statistic",
+              "permutation_mean"
+            ],
+            "excluded_keys": [],
+            "max_absolute_deviation": 0.0,
+            "max_relative_deviation": 0.0,
+            "disagreeing_keys": [],
+            "limitations": [
+              "Replay agreement establishes computational reproducibility, not scientific truth.",
+              "Agreement among colluding replicas is indistinguishable from agreement among independent ones."
+            ]
+          },
+          "admission": {
+            "work_unit_id": "WU-LINKAGE-ENRICHMENT",
+            "offered": true,
+            "admitted": false,
+            "evidence_id": null,
+            "refusal": "evidence requires a source-bound or replay-validated measurement",
+            "reason": "synthetic_fixture_origin"
+          },
+          "consensus": {
+            "empirical_p": 1.0,
+            "exceedances": 2000.0,
+            "iterations": 2000.0,
+            "observed_statistic": -1.9425,
+            "permutation_mean": -0.000528749999999997
+          }
+        },
+        {
+          "unit": {
+            "work_unit_id": "WU-LINKAGE-SPECTRUM",
+            "conjecture_id": "CJ-LINKAGE-RETRO",
+            "kernel": "covariance_spectrum",
+            "risk_class": "lapack_spectrum",
+            "reproduces": "The shared-structure decomposition grouping lineages that scattered the same genes.",
+            "inputs": [
+              {
+                "name": "observations",
+                "sha256": "7a7e293d475252cfdd728e43f5b22231e073b9ecd5c0c0729186414ab2b45889",
+                "byte_length": 44928,
+                "origin": "synthetic_fixture",
+                "retrieval": "deterministic coordinator fixture, PCG64 seed 20261218, shape-matched to the cited evidence class"
+              }
+            ],
+            "params": {
+              "components": 3
+            },
+            "tolerance": {
+              "absolute": 0.0,
+              "relative": 1e-09,
+              "minimum_replicas": 3,
+              "justification": "Symmetric eigensolvers vary in blocking and reduction order across dispatched kernels and thread counts."
+            }
+          },
+          "verdict": {
+            "work_unit_id": "WU-LINKAGE-SPECTRUM",
+            "manifest_id": "16bebe63b6229a19a5907035bf920da1671dc48c242ad25b0a3f7920d550823f",
+            "verdict": "REPLAY_TOLERANT",
+            "distinct_environments": 3,
+            "receipt_count": 3,
+            "failed_replicas": 0,
+            "compared_keys": [
+              "eigenvalue_0",
+              "eigenvalue_1",
+              "eigenvalue_2",
+              "explained_fraction",
+              "spectral_gap",
+              "trace"
+            ],
+            "excluded_keys": [
+              "leading_component_0",
+              "leading_component_1"
+            ],
+            "max_absolute_deviation": 1.2434497875801753e-14,
+            "max_relative_deviation": 3.664336372390133e-15,
+            "disagreeing_keys": [],
+            "limitations": [
+              "Replay agreement establishes computational reproducibility, not scientific truth.",
+              "Agreement among colluding replicas is indistinguishable from agreement among independent ones."
+            ]
+          },
+          "admission": {
+            "work_unit_id": "WU-LINKAGE-SPECTRUM",
+            "offered": true,
+            "admitted": false,
+            "evidence_id": null,
+            "refusal": "evidence requires a source-bound or replay-validated measurement",
+            "reason": "synthetic_fixture_origin"
+          },
+          "consensus": {
+            "eigenvalue_0": 14.376939071876667,
+            "eigenvalue_1": 10.983555765285988,
+            "eigenvalue_2": 9.206946295495014,
+            "explained_fraction": 0.35942347679691666,
+            "spectral_gap": 3.393383306590678,
+            "trace": 40.0
+          }
+        }
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "claim": {
+        "claim_id": "FC-SHARK-BOUNDARY",
+        "challenged_work_unit_id": "WU-SHARK-FAMILY-SCAN",
+        "challenged_manifest_id": "c79137f2e8b03fd37760212c4473cd6c70bbf6117a70588e773e045189d40b3a",
+        "contributor_id": "volunteer-a",
+        "mechanism": "parameter_sensitivity",
+        "argument": "The accepted verdict for WU-SHARK-FAMILY-SCAN compares continuous scores, which agree to roughly 1e-15. Its discrete output does not follow. Holding the pinned inputs and kernel fixed and moving only the cut-off onto an observed score, the assignment count differs between replicas, because a score that is exactly equal to the cut-off on one replica falls just below it on another. A reproduction system that compares only continuous values would accept a count that is not reproducible, and 'most receptors belong to this family' is a claim about the count.",
+        "counter_work_unit": {
+          "work_unit_id": "WU-SHARK-FAMILY-BOUNDARY",
+          "conjecture_id": "CJ-SHARK-GPR139",
+          "kernel": "profile_logodds",
+          "risk_class": "blas_reduction",
+          "reproduces": "The same family assignment, with the cut-off placed on a score rather than between scores.",
+          "inputs": [
+            {
+              "name": "profile",
+              "sha256": "4e0d21f221eb3e7348d357c6722140f6a73aab748890d3400ec7d61f5215e5bc",
+              "byte_length": 19328,
+              "origin": "synthetic_fixture",
+              "retrieval": "deterministic coordinator fixture, PCG64 seed 20261218, shape-matched to the cited evidence class"
+            },
+            {
+              "name": "queries",
+              "sha256": "114fcf91abc29dbc9fc433be4202a6ce5fb33f1ac6c1c7f2ea72ba85a5c44244",
+              "byte_length": 384128,
+              "origin": "synthetic_fixture",
+              "retrieval": "deterministic coordinator fixture, PCG64 seed 20261218, shape-matched to the cited evidence class"
+            }
+          ],
+          "params": {
+            "threshold": 220.6757028792751
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "relative": 1e-12,
+            "minimum_replicas": 3,
+            "justification": "A general matrix product reorders roughly 2.4e3 additions; relative drift near machine epsilon is expected."
+          }
+        },
+        "counter_verdict": {
+          "work_unit_id": "WU-SHARK-FAMILY-BOUNDARY",
+          "manifest_id": "075b7491023415c1a5cb2c42eb30ff554fc33c086aa4132c6077d458f4f87412",
+          "verdict": "REPLAY_UNSTABLE",
+          "distinct_environments": 3,
+          "receipt_count": 3,
+          "failed_replicas": 0,
+          "compared_keys": [
+            "assigned_count",
+            "assigned_fraction",
+            "query_count",
+            "score_max",
+            "score_mean",
+            "score_min",
+            "score_sum"
+          ],
+          "excluded_keys": [],
+          "max_absolute_deviation": 1.0,
+          "max_relative_deviation": 0.007575757575757582,
+          "disagreeing_keys": [
+            "assigned_count",
+            "assigned_fraction"
+          ],
+          "limitations": [
+            "Replay agreement establishes computational reproducibility, not scientific truth.",
+            "Agreement among colluding replicas is indistinguishable from agreement among independent ones."
+          ]
+        },
+        "outcome": "upheld"
+      },
+      "decision": {
+        "claim_id": "FC-SHARK-BOUNDARY",
+        "outcome": "upheld",
+        "mechanism": "parameter_sensitivity",
+        "reason": "Under an admissible parameter the same pinned inputs stop replaying at all, so the accepted agreement held only for the parameter that was chosen.",
+        "decisive_keys": [
+          "assigned_count",
+          "assigned_fraction"
+        ],
+        "credited": true
+      },
+      "counter_verdict": {
+        "work_unit_id": "WU-SHARK-FAMILY-BOUNDARY",
+        "manifest_id": "075b7491023415c1a5cb2c42eb30ff554fc33c086aa4132c6077d458f4f87412",
+        "verdict": "REPLAY_UNSTABLE",
+        "distinct_environments": 3,
+        "receipt_count": 3,
+        "failed_replicas": 0,
+        "compared_keys": [
+          "assigned_count",
+          "assigned_fraction",
+          "query_count",
+          "score_max",
+          "score_mean",
+          "score_min",
+          "score_sum"
+        ],
+        "excluded_keys": [],
+        "max_absolute_deviation": 1.0,
+        "max_relative_deviation": 0.007575757575757582,
+        "disagreeing_keys": [
+          "assigned_count",
+          "assigned_fraction"
+        ],
+        "limitations": [
+          "Replay agreement establishes computational reproducibility, not scientific truth.",
+          "Agreement among colluding replicas is indistinguishable from agreement among independent ones."
+        ]
+      },
+      "counter_consensus": {
+        "assigned_count": 131.0,
+        "assigned_fraction": 0.3275,
+        "query_count": 400.0,
+        "score_max": 268.8748985632178,
+        "score_mean": 118.13559745890548,
+        "score_min": -14.037743398686425,
+        "score_sum": 47254.238983562194
+      }
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "Inputs are pinned coordinator fixtures shaped like the cited evidence, not the cited evidence.",
+    "All three conjectures resolve experimentally; nothing here supports or contradicts any of them.",
+    "Replicas differed in interpreter, numpy, BLAS kernel and thread count on one host, not across owners.",
+    "Independent agreement and collusive agreement are indistinguishable to the agreement owner."
+  ]
+}

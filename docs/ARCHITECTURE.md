@@ -72,6 +72,7 @@ resume a Researcher run. Each block permits one Researcher launch.
 | [OncoLab](../src/oncolab/institution.py) | Owns capability contracts, pinned revisions and separate usage/verification history. Python governance reviews proposals against scoped qualification records; discovery, metadata and route declarations do not install tools or qualify reusable execution. |
 | [Memory](../src/memory/service.py) | Derives bounded, reference-linked context from records. Retrieval and semantic annotations do not admit evidence or resolve scientific uncertainty. |
 | [Persistence and read models](../src/persistence/repository.py) | Store canonical records and reconstruct outcomes. Dossiers, API, UI and exports report those records; they do not decide scientific validity. Publication credentials belong to a separate downstream process. |
+| [Reproduction](../src/reproduction/README.md) | Owns pinned reproduction work units, replay agreement across untrusted replicas, non-transferable attribution and adversarial adjudication. Accepts measurements from machines it does not control and establishes only that a pinned computation replays. It cannot widen a declared tolerance, cannot distinguish independent from collusive agreement, and holds no evidence authority: its sole bridge offers a measurement to the existing admission gate, which decides alone. |
 
 ## Core invariants
 
@@ -102,6 +103,13 @@ resume a Researcher run. Each block permits one Researcher launch.
   SQLite rejects record UPDATE/DELETE, and corrections append new records. Explicit
   outer transactions and nested savepoints preserve bundle atomicity even when an
   inner failure is caught; outer failure rolls back all nested writes.
+- Replay agreement is computational reproducibility, never scientific support. An
+  agreement verdict requires the declared number of distinct replica environments;
+  repeated receipts from one environment remain insufficient. Attribution credit is
+  derived from the receipt that earned it, is non-transferable, and is refused for an
+  unstable or insufficient verdict. An upheld adversarial challenge overrides a
+  passing verdict. Fixture-backed measurements are refused by admission on origin,
+  so reproducible computation cannot itself become evidence.
 - Missing inputs, unknown results and operational failures are not scientific
   negatives. Soft handoff prevents new expensive work while preserving in-flight
   work. Required command controls fail closed and ownership remains held until

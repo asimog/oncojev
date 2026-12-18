@@ -182,6 +182,47 @@ and scientific/utility proof are separate evidence classes, each with exact scop
 Dockerfile/CLI availability or reference hashes alone cannot prove confinement,
 durability or deployment. Do not transmit credentials into agent/Science contexts.
 
+## Task 15 — Distributed conjecture reproduction on real public inputs
+
+Goal: the reproduction owner replays catalogued conjecture evidence from actual public
+sources across independently owned replicas, so an agreeing verdict can be offered to
+admission on its merits rather than refused on fixture origin.
+
+Verified basis: `src/reproduction` delivers pinned work units, a dependency-free
+replica worker, pre-declared tolerance agreement, non-transferable attribution,
+adversarial adjudication and the admission bridge, with the replay determinism spike
+recorded in TASK_LOG. That spike establishes replay behavior only. Its inputs are
+coordinator fixtures, so every measurement it offered was refused on origin, and its
+three replicas differed on one host rather than across owners.
+
+Actual blockers, none of which code alone resolves:
+- No real conjecture inputs are acquired. The catalog publishes no bulk download or
+  API, and the sequence/expression archives the cited evidence rests on are outside
+  the current network allowance. Acquisition belongs to `src/sources`, under its
+  existing official-host, open-access and bounded-response controls.
+- Replica independence is assumed, not enforced. Agreement among colluding replicas is
+  indistinguishable from independent agreement, and no contributor identity,
+  attestation or sampling policy exists.
+- `blas_reduction` and `lapack_spectrum` replay only within tolerance, and an upheld
+  challenge showed a discrete conclusion drawn from tolerant continuous values failing
+  to replay. Conclusion-level outputs need their own declared stability contract
+  before any such unit is treated as reproducible.
+- A content-addressed input cache is required before volunteers fetch public archives
+  directly; uncoordinated replica traffic against those hosts is not acceptable use.
+
+Scope/owners: `src/reproduction` for work-unit construction, agreement and
+attribution; `src/sources` for acquisition under its current controls; the existing
+admission gate unchanged. Do not widen a declared tolerance to admit a result, do not
+add a second evidence path, and do not let an agreement verdict infer scientific
+support. Keep fixtures for determinism qualification and never for evidence.
+
+Completion proof: one catalogued conjecture's cited computation replays in agreement
+across at least three independently owned replicas on acquired open public inputs,
+with exact source references, and its measurement is admitted or refused by the
+existing gate on its own terms. Determinism agreement, admission and scientific
+support remain three separately reported facts; reproduction of a computation is not
+support for the conjecture, which resolves experimentally.
+
 ## Task 14 — Final convergence and deletion gate
 
 Run only after replacement behavior from Tasks 2–13 is established. Audit reachable

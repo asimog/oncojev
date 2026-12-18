@@ -746,3 +746,35 @@ Limits: no admitted scientific evidence or scientific utility proof. The diagnos
 native request was replayed, not autonomous science. Existing unbounded configuration
 and final-basis native/live/deployment qualification remain future Tasks 12/13.
 Current evaluation coupling remains Task 3; production readiness is not established.
+
+## 2026-10-04 — Production Task 3: production/evaluation package separation
+
+Result: utility proof retention/resolution and its condition vocabulary moved to
+`src/oncolab/utility.py`; governance and reusable execution share that owner without
+evaluation imports. Evaluation implementation/callers moved to `evals/`; the generated
+1,178,174-byte selection report moved outside installed source with bytes/hash intact.
+The existing architecture checker rejects direct evaluation/test imports, known
+literal dynamic imports (including imported aliases), and unresolved names in those
+known dynamic-import calls. Arbitrary loader indirection is outside its static scope.
+
+Implementation basis: HEAD `5f3f4175fb346d8214782439aeae557067a71666` plus prior fixes
+and owner-preserving package migration. AST comparison with the preserved pre-migration
+source proves both utility functions unchanged except the source of their exact
+condition vocabulary. Candidate/scope/application hashes, actual repetitions, failure
+checks and independent reviewer resolution remain mandatory; no proof was promoted.
+
+Verification: 80 owning evaluation/qualification/retention/isolation tests passed in
+21.96 s (one intentional invalid-score warning); 50 architecture/import tests passed
+in 7.65 s. Expanded isolation tests passed 13 cases in 4.89 s. Fresh source-only and
+extracted built-wheel consumers constructed a new service/factory and exercised the
+unsupported utility producer/resolver with evaluation/history absent. The 116-file
+wheel contains neither evaluation/test packages nor the generated selection report.
+Architecture/projection and `git diff --check` passed. Exact migration/artifact/wheel
+proof: `evals/results/production-package-separation-20261004.json` and
+`var/production-convergence/package-*`. Previous completed proof was archived intact.
+
+Limits: constructor/qualification contracts and package boundaries, not whole-lab
+provider/native autonomy, scientific utility or deployment qualification. Historical
+verification archive relocation remains Task 10; final-basis qualification remains
+Tasks 12/13. Application identity changes with the package cutover; older qualification
+is not silently accepted for the new basis.
