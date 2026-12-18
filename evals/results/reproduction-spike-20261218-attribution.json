@@ -1,0 +1,162 @@
+[
+  {
+    "entry_id": "17b60de0c13fae595bd9339275e7182685547a1d2c135bd68705f5ad634f21c0",
+    "contributor_id": "volunteer-a",
+    "work_unit_id": "WU-TUBULIN-IDENTITY",
+    "receipt_id": "2913d44af7cc945176b4e60a2050d36ac3aaad7b5b57753713b98a1b99165c66",
+    "kind": "first_independent_replica",
+    "verdict": "REPLAY_EXACT",
+    "recorded_at": "2026-12-18T21:47:07.764230Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "92bf40e5ed1625956619a48417685418d9aaea220af169e977484156377b8315",
+    "contributor_id": "volunteer-b",
+    "work_unit_id": "WU-TUBULIN-IDENTITY",
+    "receipt_id": "4b2ecdabeed23a5bc4a981c9640712f82380c44d08efc970937d9ba7f302ee86",
+    "kind": "replication",
+    "verdict": "REPLAY_EXACT",
+    "recorded_at": "2026-12-18T21:47:07.764288Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "67e9b5548beedd8f1215e88262d659bcd9135409d4b5aa6f1797d6e01c48153c",
+    "contributor_id": "volunteer-c",
+    "work_unit_id": "WU-TUBULIN-IDENTITY",
+    "receipt_id": "c7395759ce18698adfe45b86983328de1a7fe0b5c60f103ed3bbc2adee42c36a",
+    "kind": "replication",
+    "verdict": "REPLAY_EXACT",
+    "recorded_at": "2026-12-18T21:47:07.764327Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "392cb0ae62f219eb8e132c851079207434a1a9f30b96d78942dd598703605b16",
+    "contributor_id": "volunteer-a",
+    "work_unit_id": "WU-SHARK-FAMILY-SCAN",
+    "receipt_id": "721ba3cc72cd6582746f72ead51fb286801a0587441941e2e366be3dce14b39a",
+    "kind": "first_independent_replica",
+    "verdict": "REPLAY_TOLERANT",
+    "recorded_at": "2026-12-18T21:47:08.019122Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "b3fdc09ce73e9fba19e1ca1ab8a7b8ce30beb3fbce4bbec21b3bea57cd39cee0",
+    "contributor_id": "volunteer-b",
+    "work_unit_id": "WU-SHARK-FAMILY-SCAN",
+    "receipt_id": "6768408526819b43cda871c70d5dace2580663d54a26f9edde4cc645064170e8",
+    "kind": "replication",
+    "verdict": "REPLAY_TOLERANT",
+    "recorded_at": "2026-12-18T21:47:08.019169Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "b9f2b12028a98b22b862a43a46ec16317a14f954f27db5318f6ffc2064b37897",
+    "contributor_id": "volunteer-c",
+    "work_unit_id": "WU-SHARK-FAMILY-SCAN",
+    "receipt_id": "edda5f6cd10dcdfe13a3f62fb445b4be2b2b4f51c71128808960f22af5fcefb7",
+    "kind": "replication",
+    "verdict": "REPLAY_TOLERANT",
+    "recorded_at": "2026-12-18T21:47:08.019212Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "ef5896398b06844276ec24ce4c2a934a9a26c292399f11913ef34b0c15ad6983",
+    "contributor_id": "volunteer-a",
+    "work_unit_id": "WU-SHARK-ABUNDANCE",
+    "receipt_id": "7bd85d59287b65642541eda6f0c47715ee5b66e8f51e48fff1c88b99740a83a9",
+    "kind": "first_independent_replica",
+    "verdict": "REPLAY_EXACT",
+    "recorded_at": "2026-12-18T21:47:08.329193Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "72412675015b23db2d2f061ffadbaaf6829104a410d6d939cbf9f0d636ee1100",
+    "contributor_id": "volunteer-b",
+    "work_unit_id": "WU-SHARK-ABUNDANCE",
+    "receipt_id": "f5b97908f6f2bae4606a4ce20e85e7034e2e7f6b833441237d8d03be5f0840e5",
+    "kind": "replication",
+    "verdict": "REPLAY_EXACT",
+    "recorded_at": "2026-12-18T21:47:08.329243Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "e24d28dbb73bd412abc592007494b2fec5b000121101993461ad3b24ac3cab3e",
+    "contributor_id": "volunteer-c",
+    "work_unit_id": "WU-SHARK-ABUNDANCE",
+    "receipt_id": "f6460bc98fe6d6e5ee17864ef09fc9499db8da6836d304c4dfba4bf299e1ad9c",
+    "kind": "replication",
+    "verdict": "REPLAY_EXACT",
+    "recorded_at": "2026-12-18T21:47:08.329282Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "5fff3d85e7e0d654e84ec5a187629e94e2ffe900382a24fbd559f13805922620",
+    "contributor_id": "volunteer-a",
+    "work_unit_id": "WU-LINKAGE-ENRICHMENT",
+    "receipt_id": "89d92d3794f5acffa71c0b8782e20b9335dff9e6dcf6ae6e04d330a7d1472b0d",
+    "kind": "first_independent_replica",
+    "verdict": "REPLAY_EXACT",
+    "recorded_at": "2026-12-18T21:47:08.710238Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "7b9e93afa7d94bef1984eee0b1bd3165e4d668bf79261714a09f2b718a55574c",
+    "contributor_id": "volunteer-b",
+    "work_unit_id": "WU-LINKAGE-ENRICHMENT",
+    "receipt_id": "b39021329f2ee462ab81bc911b174772273e3436e178c2243d7bcd6258e65753",
+    "kind": "replication",
+    "verdict": "REPLAY_EXACT",
+    "recorded_at": "2026-12-18T21:47:08.710283Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "23fe62879036926fc79b8d6198dd96c134ec24eb48f6ce13b597c41d03ab15f5",
+    "contributor_id": "volunteer-c",
+    "work_unit_id": "WU-LINKAGE-ENRICHMENT",
+    "receipt_id": "3089f3d91ea07920901c49f2e8e2b0d52f636447a3057cef88df622e8b3d0680",
+    "kind": "replication",
+    "verdict": "REPLAY_EXACT",
+    "recorded_at": "2026-12-18T21:47:08.710318Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "20277afd27950c877aa693f85c0e2fe672181103bd73c001fb072f8f4b4be9bd",
+    "contributor_id": "volunteer-a",
+    "work_unit_id": "WU-LINKAGE-SPECTRUM",
+    "receipt_id": "1e1de731cdbfb08996c5ca68e11df757aad0b765318c3c781c93e68719559469",
+    "kind": "first_independent_replica",
+    "verdict": "REPLAY_TOLERANT",
+    "recorded_at": "2026-12-18T21:47:08.923912Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "66213233ed42c370298dfbccb8e79ade82f73ae9acc772b9b28cbd099a29f5f3",
+    "contributor_id": "volunteer-b",
+    "work_unit_id": "WU-LINKAGE-SPECTRUM",
+    "receipt_id": "03fc7ceaebe2e20bfff47daea8a67d5228af253112e8e4b4e6a6954934a92a7f",
+    "kind": "replication",
+    "verdict": "REPLAY_TOLERANT",
+    "recorded_at": "2026-12-18T21:47:08.923962Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "2ef107696e9d6c11c49dfca04b3fdac63e1e73ae93dfe320171654e3a9331848",
+    "contributor_id": "volunteer-c",
+    "work_unit_id": "WU-LINKAGE-SPECTRUM",
+    "receipt_id": "70387cf3fc2e505d644c60eb98a9857b4c0e98fb5fd76dd3a391db7c8c5054f0",
+    "kind": "replication",
+    "verdict": "REPLAY_TOLERANT",
+    "recorded_at": "2026-12-18T21:47:08.924004Z",
+    "transferable": false
+  },
+  {
+    "entry_id": "3bc2e8f251711da0f1550e1e55fd3e25ecbf0ffb762690e5c5cccce2ea9c3ee3",
+    "contributor_id": "volunteer-a",
+    "work_unit_id": "WU-SHARK-FAMILY-BOUNDARY",
+    "receipt_id": "f14dce51900726ee82da0a78ac54dbb4399e9271e6adaa4b5997c49e4ade361c",
+    "kind": "falsification",
+    "verdict": "REPLAY_UNSTABLE",
+    "recorded_at": "2026-12-18T21:47:09.146922Z",
+    "transferable": false
+  }
+]

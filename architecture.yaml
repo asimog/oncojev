@@ -3,7 +3,7 @@ schema_version: 1
 authority: projection
 canonical_sources:
   - path: docs/ARCHITECTURE.md
-    sha256: 687edbf6beb1c2598701c26942fb0292a1ffaeeab2af9e849c9e6f369365bfe6
+    sha256: 6b44fd865b5a411134e9dc82f0f90e246d3eaa96b106e539e44a7b278c745ca3
   - path: AGENTS.md
     sha256: d1bd27bd5ad58cd36b4c8d7c420fe20ec1b0d4e71d645e56b3057e8ca50ed285
 # Owners/directions are REVIEWED authority/data flow, not an import DAG.
@@ -64,6 +64,10 @@ owners:
     paths: [web, src/visualization]
     responsibility: Observable read models and scientific result presentation.
     forbidden: [orchestration, evidence admission, synthetic rows as live findings]
+  reproduction:
+    paths: [src/reproduction]
+    responsibility: Pinned reproduction work units, replay agreement across untrusted replicas, non-transferable attribution and adversarial adjudication.
+    forbidden: [evidence admission, widening a declared tolerance, agreement verdict as scientific support, credit transfer between contributors]
   support:
     paths: [src/config, src/provenance.py, src/__init__.py, config, skills, scripts, tests, docs, README.md, AGENTS.md]
     responsibility: Configuration, identity, procedural guidance, development verification and documentation.
@@ -120,12 +124,42 @@ dependency_directions:
   - from: records_views
     to: [memory, evaluations, presentation]
     purpose: Reference-resolved derived context, evaluation and downstream observation.
+  - from: reproduction
+    to: science
+    purpose: Offer a replay-agreed measurement to the unchanged admission gate, which decides alone.
 high_consequence_invariants:
   - id: semantics_is_not_evidence
     owner: science
     classification: TESTED
     statement: Jev, Reasoner, hypotheses and scratch outputs do not qualify as scientific evidence.
     evidence: [tests/invariants/test_boundaries.py::test_non_science_outputs_cannot_be_evidence, tests/invariants/test_boundaries.py::test_synthetic_measurement_cannot_be_admitted_as_evidence]
+  - id: replay_agreement_is_not_evidence
+    owner: reproduction
+    classification: TESTED
+    statement: Fixture-backed replay agreement is refused by admission on origin; only a source-backed replay reaches the existing gate, and a disagreeing verdict is never offered.
+    evidence: [tests/invariants/test_reproduction.py::test_fixture_backed_replay_is_refused_by_the_admission_gate, tests/invariants/test_reproduction.py::test_source_backed_replay_can_be_admitted_through_the_existing_gate, tests/invariants/test_reproduction.py::test_disagreeing_replay_is_never_offered_for_admission]
+    limit: Agreement establishes computational reproducibility only; independence of replicas is assumed, and collusive agreement is indistinguishable from independent agreement.
+  - id: distinct_environment_requirement
+    owner: reproduction
+    classification: TESTED
+    statement: An agreement verdict requires the declared number of distinct replica environments; repeated receipts from one environment remain insufficient.
+    evidence: [tests/invariants/test_reproduction.py::test_too_few_distinct_environments_yields_insufficient_not_agreement, tests/invariants/test_reproduction.py::test_repeated_receipts_from_one_environment_do_not_manufacture_agreement]
+  - id: non_transferable_attribution
+    owner: reproduction
+    classification: TESTED
+    statement: Credit is derived from the receipt that earned it, cannot be moved or spent, is refused for unstable or insufficient verdicts, and a tampered identity is rejected on load.
+    evidence: [tests/invariants/test_reproduction.py::test_credit_is_bound_to_the_contributor_that_produced_the_receipt, tests/invariants/test_reproduction.py::test_ledger_exposes_no_way_to_move_or_spend_credit, tests/invariants/test_reproduction.py::test_unstable_verdict_earns_no_replication_credit, tests/invariants/test_reproduction.py::test_tampered_attribution_identity_is_refused_on_load]
+  - id: pinned_replica_execution
+    owner: reproduction
+    classification: TESTED
+    statement: A replica refuses an input whose bytes no longer match its manifest digest and refuses an unknown kernel.
+    evidence: [tests/invariants/test_reproduction.py::test_worker_refuses_an_input_whose_bytes_no_longer_match_its_pin, tests/invariants/test_reproduction.py::test_worker_refuses_an_unknown_kernel]
+    limit: Byte verification binds inputs, not replica honesty; a replica may still report a fabricated value, which only independent agreement constrains.
+  - id: adversarial_challenge_requires_replay
+    owner: reproduction
+    classification: TESTED
+    statement: A decided challenge requires its own replayed verdict for its own counter unit, and undecidable statement mismatch is referred to review rather than upheld.
+    evidence: [tests/invariants/test_reproduction.py::test_a_decided_challenge_requires_its_own_replayed_verdict, tests/invariants/test_reproduction.py::test_a_decided_challenge_requires_the_verdict_for_its_own_counter_unit, tests/invariants/test_reproduction.py::test_statement_mismatch_is_referred_to_review_rather_than_auto_upheld]
   - id: framework_integration_boundary
     owner: framework
     classification: REVIEWED

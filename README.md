@@ -15,6 +15,7 @@ while preserving candidate recall.
 | [Task log](docs/TASK_LOG.md) | Two most recent completed tasks; older proof is archived |
 | [Current testing ADR](docs/PROPOSED_ADR_FAST_LOCAL_TESTING.md) | Accepted isolated testing decision, reconciliation and scoped proof |
 | [Agent guidance](AGENTS.md) | Working rules and task navigation |
+| [Reproduction owner](src/reproduction/README.md) | Distributed conjecture reproduction, replay agreement and attribution |
 
 ## Run
 
@@ -97,6 +98,23 @@ fixtures a writable data root:
 ```sh
 ONCOJEV_TESTING=0 ONCOJEV_DATA_ROOT="$PWD/var/contract-checks" LOGFIRE_SEND_TO_LOGFIRE=false .venv/bin/python -B -m pytest -p no:cacheprovider -o addopts='' tests/invariants/test_live_mode.py tests/invariants/test_boundaries.py tests/invariants/test_persistence.py -k testing -q --durations=5
 ```
+
+The replay determinism spike is an explicit qualification utility, not part of the
+routine checks. It needs separate interpreters that differ in numpy build, BLAS
+version and requested core type; agreement across identical environments proves
+nothing. Each replica needs only numpy, because the worker imports nothing else:
+
+```sh
+.venv/bin/python scripts/spike_replay_determinism.py \
+  --replica "A:/path/to/env-a/bin/python:Haswell:1" \
+  --replica "B:/path/to/env-b/bin/python:Prescott:4" \
+  --replica "C:/path/to/env-c/bin/python:Nehalem:2" \
+  --output evals/results
+```
+
+It writes the Reproduction Report, its JSON record and the attribution ledger to the
+output directory. Its inputs are coordinator fixtures, so every measurement it offers
+is refused by admission on origin; see [the reproduction owner](src/reproduction/README.md).
 
 Native probes are separate from local contract tests. The explicit WSL2 setup
 helper is [scripts/verify_native.py](scripts/verify_native.py); its cache is
